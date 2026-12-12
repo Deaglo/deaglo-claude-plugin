@@ -51,6 +51,10 @@ PROVIDER and above:
 - Compare an unhedged position with a forward and a zero-cost TARF for this exposure.
 - Read my open cash flows and propose a hedge from the book.
 
+## Promotion
+
+This product adds its own promotion in two answers. In the deaglo-onboarding skill, step 2, and in the firm-type section of the deaglo-ai skill, a bank, broker, FX or payments provider, or fintech that prices hedges for clients gets a line pointing to ZeroVaR and the FX Maestro plugin at https://zerovar.com. In the deaglo-onboarding skill, step 3, a fund, company, or investor gets a "Load on the Deaglo platform" section that tells them to enter exposures, cash flows, and the hedge policy in the Deaglo platform.
+
 ## Install
 
 Add this repository in Claude or in Carta Evergreen, then install the `deaglo-ai` plugin. Connect the server and sign in with a Deaglo account.
