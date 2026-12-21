@@ -11,7 +11,7 @@ description: "Build a Deaglo-style FX risk report (Word and PDF) for one currenc
 2. Call `market_spot`, `market_forward_strip` without `on`, `market_volatility`, and `market_spot_range` for each pair in the report. Print the strip's spot. Pass `on` only for a stored historical curve. Do not walk `on` to an earlier day. If the live strip fails, say so.
 3. If `market_volatility` is refused, omit the volatility section and say it was skipped.
 4. Price alternatives with `excel_hedge_compare` or `excel_hedge_from_book`: unhedged, the forward strip, and a zero-cost TARF only if the tarf-pricing-guard skill passes. A single vanilla option, if the user asks for one, is one `excel_option_price` ticket (premium and greeks). Do not assemble a collar, seagull, or participating forward, and do not pass one of those structures to the hedge comparison.
-5. Write the source of every rate as Deaglo. Paste any returned `audit[]` as Methods.
+5. Preserve each rate’s public `source` and `as_of`. Include the returned `audit[]` origins and methods. Mark missing credits "Source unavailable".
 6. Charts are matplotlib PNGs from returned numbers and returned percentiles only. Label distributions "shape drawn from returned percentiles". Never simulate a path.
 
 ## Sections

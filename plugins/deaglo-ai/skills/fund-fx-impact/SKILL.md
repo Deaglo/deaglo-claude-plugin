@@ -9,7 +9,7 @@ Translate a set of foreign-currency cash flows into the reporting currency and s
 
 ## Hard rules
 
-- Rates, forwards and volatilities come only from Deaglo AI tool calls in this task, with as_of times. Write every source as "Deaglo". Never print a raw source or provider field.
+- Rates, forwards and volatilities come only from Deaglo AI tool calls in this task, with as_of times. Keep the public `source` and `audit[]` origins for each result. Distinguish user inputs and calculations. Mark missing credits "Source unavailable".
 - Cash-flow amounts and dates come from the user or the book (`my_cash_flows`). Never invent them. If the user gives only a total, ask once for the timing or offer an evenly spaced illustrative schedule labelled "Illustrative example. Figures are simplified to show the mechanics. They are not a projection, a quote or the results of any Deaglo client."
 - If `market_volatility`, `market_spot_history`, or `my_cash_flows` is refused, do not retry. Show the values you can price and say which tool was skipped.
 - Scenario results are mechanical translations at shocked rates, not forecasts. Never call them expected returns. Do not compute or present a fund's actual or projected performance. Show only the currency component of the cash flows supplied.
@@ -32,4 +32,4 @@ Translate a set of foreign-currency cash flows into the reporting currency and s
 - Table per flow: date, currency, amount, forward, reporting-currency value, and the sigma columns when they were computed.
 - Chart 1 (matplotlib): reporting-currency value by flow date at forwards, with the plus and minus 1 and 2 sigma bands shaded when those numbers exist (green #006A44 base line, grey #8A8F98 bands, gold #D9991E for the reporting budget if given). Draw only from returned numbers. Never simulate a path.
 - Chart 2, when history was returned: spot history over the window with the largest 12-month move marked.
-- Methods: tools with as_of times (source Deaglo), interpolation and scenario method, realised volatility, and the closing lines above.
+- Methods: tools with as_of times (returned public sources and audit origins), interpolation and scenario method, realised volatility, and the closing lines above.

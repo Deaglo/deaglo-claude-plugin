@@ -31,4 +31,4 @@ Capture the user's FX situation in five questions so later analysis is sized to 
 ## Output
 
 - The profile table, the market line per pair, and the next steps.
-- Footer: Methods (tools with as_of times, source Deaglo) and "Indicative only, not a quote. Analysis, not investment advice or a recommendation. FX and derivatives trading involves substantial risk of loss."
+- Footer: Methods (tools with as_of times, returned public sources and audit origins) and "Indicative only, not a quote. Analysis, not investment advice or a recommendation. FX and derivatives trading involves substantial risk of loss."

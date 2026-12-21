@@ -13,6 +13,6 @@ Follow the fx-risk-report skill for data, access, the live strip, the TARF guard
 2. Market: spot, the forward strip, carry, and realised volatility when returned. One chart from the returned history or the returned strip.
 3. Book: open flows and the hedge policy, or the schedule the user gave.
 4. Alternatives: unhedged, forward strip, and a TARF only if the tarf-pricing-guard skill passed. Numbers only from `excel_hedge_compare`, `excel_hedge_from_book`, or a single `excel_option_price` ticket. No collar, seagull, or participating forward.
-5. Methods: tools, as_of, source written as Deaglo, and "Indicative only, not a quote. Analysis, not investment advice or a recommendation. Hedging has costs, and a hedged position can perform worse than an unhedged one. FX and derivatives trading involves substantial risk of loss."
+5. Methods: tools, as_of, returned public sources and audit origins, and "Indicative only, not a quote. Analysis, not investment advice or a recommendation. Hedging has costs, and a hedged position can perform worse than an unhedged one. FX and derivatives trading involves substantial risk of loss."
 
 Build the file with Python from tool results. Charts are matplotlib images of returned numbers and returned percentiles only. Never simulate a path. Do not use em dashes.
