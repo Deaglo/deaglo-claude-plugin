@@ -19,12 +19,12 @@ Translate a set of foreign-currency cash flows into the reporting currency and s
 
 ## Steps
 
-1. whoami. If a book exists, `my_entities` and `my_cash_flows` (page until `has_more` is false) for the organisation. Otherwise take the user's schedule: currency, direction (receive or pay foreign currency), amount and date per flow, reporting currency.
+1. Call `whoami`. For a book, select the organisation with `my_organizations` and page `my_entities` and `my_cash_flows` until `has_more` is false. Pass the selected `organization_id` on each page. Otherwise take the user's schedule: currency, direction (receive or pay foreign currency), amount and date per flow, reporting currency.
 2. For each pair: `market_spot` and `market_forward_strip` (without `on`; print its spot) out to the last flow date, `market_volatility`, and `market_spot_history` over the investment period or 3 years, whichever is shorter. Pass `on` only for a stored historical curve. Do not walk `on` to an earlier day. If the live strip fails, say so.
 3. Translate each flow at the forward for its date (interpolate linearly between strip tenors and say so). Totals: reporting-currency value at spot, at forwards, and the carry effect (forward value minus spot value), labelled Paid or Received.
 4. When `market_volatility` returns: shock each flow from its forward by k x sigma x sqrt(t) for k = -2, -1, +1, +2 and sum. Show the reporting-currency value and the change versus the forward value, also as a percent of the total. When `market_spot_history` returns, add one historical line: the largest 12-month move in that window (start and end dates and rates), applied to the flows, labelled "historical move, not a forecast".
 5. If the user supplies an IRR or multiple on a local-currency basis, show only the arithmetic link: the same cash flows in reporting currency at forwards and under the plus and minus 2 sigma scenarios, and the resulting reporting-currency IRR or multiple next to the local one. State that this isolates currency translation and ignores everything else.
-6. Hedge context, only if asked: run `excel_hedge_compare` on the flows for unhedged versus the forward strip, and a TARF only if the tarf-pricing-guard skill passes. Show p05 / p50 / p95 of the reporting-currency total when those percentiles are returned. Present as alternatives with the hedging risk statement. Do not add a collar, seagull, or participating forward.
+6. Hedge context, only if asked: use `excel_hedge_compare` only for a confirmed fixed monthly base amount, budget and matching dates for unhedged versus the forward strip, and a TARF only if the tarf-pricing-guard skill passes. Show p05 / p50 / p95 of the reporting-currency total when those percentiles are returned. Present as alternatives with the hedging risk statement. Do not add a collar, seagull, or participating forward.
 
 ## Output
 

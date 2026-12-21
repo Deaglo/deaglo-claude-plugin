@@ -7,10 +7,10 @@ description: "Build a Deaglo-style FX risk report (Word and PDF) for one currenc
 
 ## Steps
 
-1. whoami. Read the book with `my_entities` and `my_cash_flows` (page until `has_more` is false). Read the hedge policy with `strategy_prior` when the account can. If a read is refused, say it was skipped and continue with the numbers the user supplied. Never invent notionals.
+1. Call `whoami` and select the requested organization with `my_organizations`. Page `my_entities`, `my_cash_flows` and `my_trades` until `has_more` is false. Repeat `organization_id` on each scoped call, including inside book tickets. Use `my_cash_flow` for individual amounts, `hedge_effectiveness` for coverage and tenor mismatch, and `my_risk_profile` or `strategy_prior` for policy. If a read is refused, say it was skipped and continue with the numbers the user supplied. Never invent notionals.
 2. Call `market_spot`, `market_forward_strip` without `on`, `market_volatility`, and `market_spot_range` for each pair in the report. Print the strip's spot. Pass `on` only for a stored historical curve. Do not walk `on` to an earlier day. If the live strip fails, say so.
 3. If `market_volatility` is refused, omit the volatility section and say it was skipped.
-4. Price alternatives with `excel_hedge_compare` or `excel_hedge_from_book`: unhedged, the forward strip, and a zero-cost TARF only if the tarf-pricing-guard skill passes. A single vanilla option, if the user asks for one, is one `excel_option_price` ticket (premium and greeks). Do not assemble a collar, seagull, or participating forward, and do not pass one of those structures to the hedge comparison.
+4. Confirm the monthly base amount and budget before comparing hedges. Keep foreign cash-flow amounts separate. Price alternatives with `excel_hedge_compare` or `excel_hedge_from_book`: unhedged, the forward strip, and a zero-cost TARF only if the tarf-pricing-guard skill passes. A single vanilla option, if the user asks for one, is one `excel_option_price` ticket (premium and greeks). Do not assemble a collar, seagull, or participating forward, and do not pass one of those structures to the hedge comparison.
 5. Preserve each rate’s public `source` and `as_of`. Include the returned `audit[]` origins and methods. Mark missing credits "Source unavailable".
 6. Charts are matplotlib PNGs from returned numbers and returned percentiles only. Label distributions "shape drawn from returned percentiles". Never simulate a path.
 

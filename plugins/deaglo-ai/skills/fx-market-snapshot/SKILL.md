@@ -7,8 +7,8 @@ description: "FX market snapshot for one or more currency pairs from Deaglo AI: 
 
 ## Steps
 
-1. For each pair: `market_spot` (mid unless the user asks for bid or ask), `market_forward_strip` for 12 months, `analytics_carry` on the 12M forward versus that same spot, `market_volatility`, and `market_spot_history` for 6 months daily.
-2. Call `market_forward_strip` without `on`. Print its spot and each tenor's annualised carry (Paid or Received). Pass `on` only to show a stored historical curve. Do not walk `on` to an earlier day. If the live call fails, say so and do not label an older curve as current.
+1. For each pair: `market_spot` (mid unless the user asks for bid or ask), `market_forward_strip` with `horizons_months` set to [1, 3, 6, 12], `market_volatility`, and `market_spot_history` for 6 months daily.
+2. Call `market_forward_strip` without `on`. Print its spot and each tenor’s returned annualised carry (Paid or Received). Keep a separately requested mid spot distinct from the strip’s default ask. Use `analytics_carry` only to cross-check a matching spot, forward and tenor in weeks. Pass `on` only to show a stored historical curve. Do not walk `on` to an earlier day. If the live call fails, say so and do not label an older curve as current.
 3. If `market_volatility` or `market_spot_history` is refused, say that it was skipped and give the table without it.
 4. Keep each returned public `source`, `as_of` and calculation method. Mark missing credits "Source unavailable".
 5. Output: a table (spot, 1M/3M/6M/12M forward, forward points in pips, 12M carry in percent and basis points, realised vol when returned) and a line chart of the 6-month history when that series was returned. Build the chart with Python (matplotlib PNG, green #006A44 line, live spot labelled, source line with the returned public credit for each series and "Indicative only"). Never draw charts as text. Never simulate a path.

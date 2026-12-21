@@ -17,7 +17,7 @@ Capture the user's FX situation in five questions so later analysis is sized to 
 
 ## Steps
 
-1. whoami. Then `my_risk_profile` for the currencies the user names. If the tool is refused, say it was skipped and continue from the answers. If a profile comes back, show it in a table and ask whether to talk through an update instead of starting over. Talking it through does not save it.
+1. Call `whoami`, select the requested organization with `my_organizations`, then use `my_entities` and `my_risk_profile` for its entity and currencies. Repeat the selected `organization_id` on each scoped call. If the tool is refused, say it was skipped and continue from the answers. If a profile comes back, show it in a table and ask whether to talk through an update instead of starting over. Talking it through does not save it.
 2. Ask, one at a time:
    1. Firm type: LP, GP or fund manager, private credit fund, portfolio company, corporate, family office, or other.
    2. Base (reporting) currency.
