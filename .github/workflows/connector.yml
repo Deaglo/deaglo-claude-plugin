@@ -1,0 +1,12 @@
+name: Check public connector
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_connector.py

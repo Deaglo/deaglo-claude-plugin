@@ -1,6 +1,6 @@
 {
   "deaglo-ai": {
     "type": "http",
-    "url": "https://api.deaglo.com/mcp"
+    "url": "https://api.deaglo.com/mcp/analysis"
   }
 }

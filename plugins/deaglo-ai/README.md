@@ -10,7 +10,11 @@ Spot tools are available at CLIENT_VIEW. Forwards, volatility, cash flows, and h
 
 ## Tools
 
-This package connects to `https://api.deaglo.com/mcp`. Every tool below only reads. None of them writes a trade, a cash flow, or a booking. The QuickRisk connector is a different server and is not in this package.
+Version 1.1.0 connects to `https://api.deaglo.com/mcp/analysis`. The connector stays read-only after sign-in. The 26 tools below are the full catalog. Your account permissions determine which you can use.
+
+When upgrading, refresh the connection and sign in again if prompted. Existing integrations configured directly at `/mcp` can keep that URL for authorized book changes. This plugin cannot save edits, import records or execute trades.
+
+For a book review, choose an organization and entity first. A cash flow amount is in foreign currency. A fixed-size hedge comparison requires a confirmed amount in base currency for each monthly fixing.
 
 Signed in (`whoami` is available to any authenticated caller):
 
@@ -24,7 +28,9 @@ CLIENT_VIEW and above:
 - `excel_tick` — bid, ask, and mid around a time. Read-only. CLIENT_VIEW.
 - `excel_option_price` — premium and greeks for a vanilla, barrier, or American option. Read-only. CLIENT_VIEW.
 - `analytics_carry` — annualised carry from a spot and a forward. Read-only. CLIENT_VIEW.
-- `my_entities` — the caller's entities. Read-only. CLIENT_VIEW.
+- `my_organizations` — organizations the caller can access and current permissions. Read-only. CLIENT_VIEW.
+- `my_entities` — entities in the selected organization. Read-only. CLIENT_VIEW.
+- `my_risk_profile` — the risk profile for an entity and currency. Read-only. CLIENT_VIEW.
 - `my_profile` — the caller's profile. Read-only. CLIENT_VIEW.
 
 PROVIDER and above:
@@ -38,10 +44,10 @@ PROVIDER and above:
 - `excel_tarf_strike` — the zero-cost TARF strike. Read-only. PROVIDER.
 - `excel_tarf_program` — a TARF schedule, strike, and audit. Read-only. PROVIDER.
 - `excel_hedge_compare` — percentiles for unhedged, a forward strip, and a zero-cost TARF. Read-only. PROVIDER.
-- `excel_hedge_from_book` — that comparison built from the caller's cash flows. Read-only. PROVIDER.
-- `my_cash_flows` — the caller's cash flows. Read-only. PROVIDER.
+- `excel_hedge_from_book` — a fixed-size comparison on the selected book’s monthly dates. Read-only. PROVIDER.
+- `my_cash_flows` — cash flows for the selected organization or entity. Read-only. PROVIDER.
+- `my_cash_flow` — one visible cash flow with its current amount and valuation status. Read-only. PROVIDER.
 - `my_trades` — the caller's trades. Read-only. PROVIDER.
-- `my_risk_profile` — the risk profile for an entity and currency. Read-only. PROVIDER.
 - `hedge_effectiveness` — coverage of cash-flow notional by booked trades, residual, and tenor mismatch. Read-only. PROVIDER.
 - `strategy_prior` — allowed products and the hedge policy from the risk profile. Read-only. PROVIDER.
 
@@ -49,7 +55,9 @@ PROVIDER and above:
 
 - Give me a market snapshot of EUR/USD, including spot and a 6-month forward.
 - Compare an unhedged position with a forward and a zero-cost TARF for this exposure.
-- Read my open cash flows and propose a hedge from the book.
+- Show the open exposures and current hedge coverage for my selected organization.
+- Check the terms of a proposed bank option against an indicative price.
+- Prepare a treasury report with exposure, policy, alternatives and sources.
 
 ## Promotion
 
