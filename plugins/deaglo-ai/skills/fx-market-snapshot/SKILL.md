@@ -7,7 +7,7 @@ description: "FX market snapshot for one or more currency pairs from Deaglo AI: 
 
 ## Steps
 
-1. For each pair: `market_spot` (mid unless the user asks for bid or ask), `market_forward_strip` with `horizons_months` set to [1, 3, 6, 12], `market_volatility`, and `market_spot_history` for 6 months daily.
+1. For each pair, get `market_spot` (mid unless the user asks for bid or ask), `market_forward_strip` with `horizons_months` set to [1, 3, 6, 12], and six months of daily `market_spot_history` for the chart. If the live strip ticket supports `include_context`, set it to true and read `context.volatility`. Its two-year range covers a different period from the chart. If unsupported or unavailable, request the strip alone and use `market_volatility` separately.
 2. Call `market_forward_strip` without `on`. Print its spot and each tenor’s returned annualised carry (Paid or Received). Keep a separately requested mid spot distinct from the strip’s default ask. Use `analytics_carry` only to cross-check a matching spot, forward and tenor in weeks. Pass `on` only to show a stored historical curve. Do not walk `on` to an earlier day. If the live call fails, say so and do not label an older curve as current.
 3. If `market_volatility` or `market_spot_history` is refused, say that it was skipped and give the table without it.
 4. Keep each returned public `source`, `as_of` and calculation method. Mark missing credits "Source unavailable".
